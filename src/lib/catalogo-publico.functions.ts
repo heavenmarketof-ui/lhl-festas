@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import DRIVE_KITS from "@/data/catalogo-capas-drive.json";
 import OWN_CATALOG from "@/data/catalogo-oficial.json";
 import { THEMES as LOCAL_THEMES } from "./catalog-source";
 
@@ -76,10 +77,48 @@ function localFallbackPayload(): CatalogPayload {
   return { version: 1, updatedAt: "", totalThemes: themes.length, themes };
 }
 
+function addDriveCovers(payload: CatalogPayload): CatalogPayload {
+  const themes = new Map(payload.themes.map((theme) => [slugify(theme.name), theme]));
+  const updated = new Map<string, CatalogTheme>();
+  const modality = "Capas e kits";
+
+  for (const kit of DRIVE_KITS) {
+    const slug = slugify(kit.name);
+    const original = themes.get(slug);
+    const current = updated.get(slug) ?? {
+      id: original?.id ?? `capas-${slug}`,
+      name: original?.name ?? kit.name.toLocaleLowerCase("pt-BR").replace(/^./u, (letter) => letter.toUpperCase()),
+      slug: original?.slug ?? slug,
+      aliases: [...(original?.aliases ?? [])],
+      modalities: [...(original?.modalities ?? []), modality],
+      images: [],
+    };
+    current.aliases.push(kit.id);
+    for (const id of kit.files) {
+      const url = `/catalog-image?id=${encodeURIComponent(id)}`;
+      if (!current.images.some((image) => image.url === url)) {
+        current.images.push({ url, thumbnailUrl: url, modality });
+      }
+    }
+    updated.set(slug, current);
+  }
+
+  for (const [slug, theme] of updated) {
+    const seen = new Set(theme.images.map((image) => image.url));
+    theme.images.push(...(themes.get(slug)?.images ?? []).filter((image) => !seen.has(image.url)));
+  }
+
+  const combined = [
+    ...updated.values(),
+    ...payload.themes.filter((theme) => !updated.has(slugify(theme.name))),
+  ];
+  return { ...payload, totalThemes: combined.length, themes: combined };
+}
+
 export const fetchCatalogoPublico = createServerFn({ method: "GET" }).handler(async () => {
   if (cache) return cache;
   try {
-    const payload = normalizeCatalogPayload(OWN_CATALOG);
+    const payload = addDriveCovers(normalizeCatalogPayload(OWN_CATALOG));
     if (!payload.themes.length) throw new Error("catálogo próprio vazio");
     cache = payload;
     return payload;
