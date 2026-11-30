@@ -174,7 +174,7 @@ body:has(a[href="/orcamento"]):not(:has(#inicio)):not(:has(#orcamento)):not(:has
 }
 
 /* OBRIGADO / RESERVA RECEBIDA */
-body:has(a[href^="https://wa.me/5511925543380"]):has(a[href="/"]):not(:has(#inicio)):not(:has(#orcamento)) {
+body:has(a[href^="https://wa.me/5511925543380"]):has(a[href="/"]):not(:has(#inicio)):not(:has(#orcamento)):not(:has(#pagina-parcerias)) {
   --background: #fff8f0;
   --foreground: #4b1a21;
   --card: #fffdf9;
@@ -189,19 +189,29 @@ body:has(a[href^="https://wa.me/5511925543380"]):has(a[href="/"]):not(:has(#inic
     #fff8f0;
 }
 
-body:has(a[href^="https://wa.me/5511925543380"]):has(a[href="/"]):not(:has(#inicio)):not(:has(#orcamento)) > div > div {
+body:has(a[href^="https://wa.me/5511925543380"]):has(a[href="/"]):not(:has(#inicio)):not(:has(#orcamento)):not(:has(#pagina-parcerias)) > div > div {
   max-width: 760px !important;
   border-color: rgba(200,155,88,.32) !important;
   box-shadow: 0 28px 80px -36px rgba(71,11,21,.42) !important;
 }
 
-body:has(a[href^="https://wa.me/5511925543380"]):has(a[href="/"]):not(:has(#inicio)):not(:has(#orcamento)) h1 {
+body:has(a[href^="https://wa.me/5511925543380"]):has(a[href="/"]):not(:has(#inicio)):not(:has(#orcamento)):not(:has(#pagina-parcerias)) h1 {
   color: var(--lhl-vinho) !important;
   font-size: clamp(2.4rem, 4vw, 4rem) !important;
 }
 
-body:has(a[href^="https://wa.me/5511925543380"]):has(a[href="/"]):not(:has(#inicio)):not(:has(#orcamento)) button {
+body:has(a[href^="https://wa.me/5511925543380"]):has(a[href="/"]):not(:has(#inicio)):not(:has(#orcamento)):not(:has(#pagina-parcerias)) button {
   border-radius: 999px !important;
+}
+
+/* Em Parcerias, o controle de privacidade fica após o conteúdo em telas estreitas. */
+@media (width < 40rem) {
+  body:has(#pagina-parcerias) .privacy-preferences-trigger {
+    position: static;
+    display: block;
+    min-height: 44px;
+    margin: 1rem auto;
+  }
 }
 
 /* CONSULTOR */

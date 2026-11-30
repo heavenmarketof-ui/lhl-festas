@@ -46,27 +46,55 @@ export function PrivacyConsent() {
       startGtm();
       const w = window as unknown as { dataLayer?: unknown[] };
       w.dataLayer = w.dataLayer || [];
-      w.dataLayer.push({ event: "page_view", page_path: window.location.pathname + window.location.search });
+      w.dataLayer.push({
+        event: "page_view",
+        page_path: window.location.pathname + window.location.search,
+      });
     }
   };
 
   if (choice && !editing) {
     return (
-      <button type="button" onClick={() => setEditing(true)} className="fixed bottom-3 left-3 z-[90] rounded-full border border-black/10 bg-white/95 px-3 py-2 text-xs font-semibold text-slate-600 shadow-lg" aria-label="Revisar preferências de privacidade">
+      <button
+        type="button"
+        onClick={() => setEditing(true)}
+        className="privacy-preferences-trigger fixed bottom-3 left-3 z-[90] rounded-full border border-black/10 bg-white/95 px-3 py-2 text-xs font-semibold text-slate-600 shadow-lg"
+        aria-label="Revisar preferências de privacidade"
+      >
         Privacidade
       </button>
     );
   }
 
   return (
-    <aside className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-3xl rounded-2xl border border-black/10 bg-white p-4 shadow-2xl sm:p-5" aria-label="Preferências de privacidade">
+    <aside
+      className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-3xl rounded-2xl border border-black/10 bg-white p-4 shadow-2xl sm:p-5"
+      aria-label="Preferências de privacidade"
+    >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm leading-6 text-slate-700">
-          Usamos armazenamento essencial para o funcionamento do site. Com sua permissão, também usamos dados de navegação para medir campanhas e melhorar a experiência. Veja nossa <a className="font-semibold underline" href="/privacidade">Política de Privacidade</a>.
+          Usamos armazenamento essencial para o funcionamento do site. Com sua permissão, também
+          usamos dados de navegação para medir campanhas e melhorar a experiência. Veja nossa{" "}
+          <a className="font-semibold underline" href="/privacidade">
+            Política de Privacidade
+          </a>
+          .
         </p>
         <div className="flex shrink-0 flex-wrap gap-2">
-          <button type="button" onClick={() => choose("essential")} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">Somente essenciais</button>
-          <button type="button" onClick={() => choose("accepted")} className="rounded-lg bg-[#651421] px-4 py-2 text-sm font-semibold text-white">Aceitar analytics</button>
+          <button
+            type="button"
+            onClick={() => choose("essential")}
+            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700"
+          >
+            Somente essenciais
+          </button>
+          <button
+            type="button"
+            onClick={() => choose("accepted")}
+            className="rounded-lg bg-[#651421] px-4 py-2 text-sm font-semibold text-white"
+          >
+            Aceitar analytics
+          </button>
         </div>
       </div>
     </aside>
