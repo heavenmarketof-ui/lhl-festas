@@ -21,6 +21,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/peg-e-monte", changefreq: "monthly", priority: "0.8" },
           { path: "/decoracao-com-montagem", changefreq: "monthly", priority: "0.8" },
           { path: "/tema-personalizado", changefreq: "monthly", priority: "0.7" },
+          { path: "/parcerias", changefreq: "monthly", priority: "0.7" },
           { path: "/orcamento", changefreq: "weekly", priority: "0.9" },
           { path: "/consultor", changefreq: "monthly", priority: "0.7" },
           { path: "/privacidade", changefreq: "yearly", priority: "0.3" },

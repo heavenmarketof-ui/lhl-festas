@@ -12,22 +12,37 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CatalogoRouteImport } from './routes/catalogo'
 import { Route as ConsultorRouteImport } from './routes/consultor'
+import { Route as DecoracaoComMontagemRouteImport } from './routes/decoracao-com-montagem'
+import { Route as DecoracoesRouteImport } from './routes/decoracoes'
+import { Route as FestaNaMesaRouteImport } from './routes/festa-na-mesa'
 import { Route as HeavenRouteImport } from './routes/heaven'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as LojaPersonalizadosRouteImport } from './routes/loja-personalizados'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as OrcamentoRouteImport } from './routes/orcamento'
 import { Route as OrcamentoObrigadoRouteImport } from './routes/orcamento-obrigado'
+import { Route as ParceriasRouteImport } from './routes/parcerias'
+import { Route as PegEMonteRouteImport } from './routes/peg-e-monte'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ReservaRouteImport } from './routes/reserva'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TemaPersonalizadoRouteImport } from './routes/tema-personalizado'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminIdRouteImport } from './routes/admin.$id'
+import { Route as AdminAgendaRouteImport } from './routes/admin.agenda'
+import { Route as AdminAuditoriaRouteImport } from './routes/admin.auditoria'
+import { Route as AdminClientesRouteImport } from './routes/admin.clientes'
 import { Route as AdminContratosRouteImport } from './routes/admin.contratos'
+import { Route as AdminEmailsRouteImport } from './routes/admin.emails'
+import { Route as AdminFestasRouteImport } from './routes/admin.festas'
 import { Route as AdminFinanceiroRouteImport } from './routes/admin.financeiro'
 import { Route as AdminGestaoRouteImport } from './routes/admin.gestao'
 import { Route as AdminHeavenLeadsRouteImport } from './routes/admin.heaven-leads'
 import { Route as AdminItensExclusivosRouteImport } from './routes/admin.itens-exclusivos'
 import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
+import { Route as AdminOperacaoRouteImport } from './routes/admin.operacao'
 import { Route as AdminPatrimonioRouteImport } from './routes/admin.patrimonio'
 import { Route as ChecklistIdRouteImport } from './routes/checklist.$id'
 import { Route as ContractIdRouteImport } from './routes/contract.$id'
@@ -51,9 +66,29 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CatalogoRoute = CatalogoRouteImport.update({
+  id: '/catalogo',
+  path: '/catalogo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConsultorRoute = ConsultorRouteImport.update({
   id: '/consultor',
   path: '/consultor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecoracaoComMontagemRoute = DecoracaoComMontagemRouteImport.update({
+  id: '/decoracao-com-montagem',
+  path: '/decoracao-com-montagem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecoracoesRoute = DecoracoesRouteImport.update({
+  id: '/decoracoes',
+  path: '/decoracoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FestaNaMesaRoute = FestaNaMesaRouteImport.update({
+  id: '/festa-na-mesa',
+  path: '/festa-na-mesa',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HeavenRoute = HeavenRouteImport.update({
@@ -64,6 +99,11 @@ const HeavenRoute = HeavenRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LojaPersonalizadosRoute = LojaPersonalizadosRouteImport.update({
+  id: '/loja-personalizados',
+  path: '/loja-personalizados',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ObrigadoRoute = ObrigadoRouteImport.update({
@@ -81,6 +121,21 @@ const OrcamentoObrigadoRoute = OrcamentoObrigadoRouteImport.update({
   path: '/orcamento-obrigado',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParceriasRoute = ParceriasRouteImport.update({
+  id: '/parcerias',
+  path: '/parcerias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PegEMonteRoute = PegEMonteRouteImport.update({
+  id: '/peg-e-monte',
+  path: '/peg-e-monte',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReservaRoute = ReservaRouteImport.update({
   id: '/reserva',
   path: '/reserva',
@@ -89,6 +144,11 @@ const ReservaRoute = ReservaRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TemaPersonalizadoRoute = TemaPersonalizadoRouteImport.update({
+  id: '/tema-personalizado',
+  path: '/tema-personalizado',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -101,9 +161,34 @@ const AdminIdRoute = AdminIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAgendaRoute = AdminAgendaRouteImport.update({
+  id: '/agenda',
+  path: '/agenda',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAuditoriaRoute = AdminAuditoriaRouteImport.update({
+  id: '/auditoria',
+  path: '/auditoria',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminClientesRoute = AdminClientesRouteImport.update({
+  id: '/clientes',
+  path: '/clientes',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminContratosRoute = AdminContratosRouteImport.update({
   id: '/contratos',
   path: '/contratos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminEmailsRoute = AdminEmailsRouteImport.update({
+  id: '/emails',
+  path: '/emails',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminFestasRoute = AdminFestasRouteImport.update({
+  id: '/festas',
+  path: '/festas',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminFinanceiroRoute = AdminFinanceiroRouteImport.update({
@@ -129,6 +214,11 @@ const AdminItensExclusivosRoute = AdminItensExclusivosRouteImport.update({
 const AdminLeadsRoute = AdminLeadsRouteImport.update({
   id: '/leads',
   path: '/leads',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminOperacaoRoute = AdminOperacaoRouteImport.update({
+  id: '/operacao',
+  path: '/operacao',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminPatrimonioRoute = AdminPatrimonioRouteImport.update({
@@ -171,21 +261,36 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
+  '/catalogo': typeof CatalogoRoute
   '/consultor': typeof ConsultorRoute
+  '/decoracao-com-montagem': typeof DecoracaoComMontagemRoute
+  '/decoracoes': typeof DecoracoesRoute
+  '/festa-na-mesa': typeof FestaNaMesaRoute
   '/heaven': typeof HeavenRoute
   '/login': typeof LoginRoute
+  '/loja-personalizados': typeof LojaPersonalizadosRoute
   '/obrigado': typeof ObrigadoRoute
   '/orcamento': typeof OrcamentoRoute
   '/orcamento-obrigado': typeof OrcamentoObrigadoRoute
+  '/parcerias': typeof ParceriasRoute
+  '/peg-e-monte': typeof PegEMonteRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/reserva': typeof ReservaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tema-personalizado': typeof TemaPersonalizadoRoute
   '/admin/$id': typeof AdminIdRoute
+  '/admin/agenda': typeof AdminAgendaRoute
+  '/admin/auditoria': typeof AdminAuditoriaRoute
+  '/admin/clientes': typeof AdminClientesRoute
   '/admin/contratos': typeof AdminContratosRoute
+  '/admin/emails': typeof AdminEmailsRoute
+  '/admin/festas': typeof AdminFestasRoute
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/gestao': typeof AdminGestaoRoute
   '/admin/heaven-leads': typeof AdminHeavenLeadsRoute
   '/admin/itens-exclusivos': typeof AdminItensExclusivosRoute
   '/admin/leads': typeof AdminLeadsRoute
+  '/admin/operacao': typeof AdminOperacaoRoute
   '/admin/patrimonio': typeof AdminPatrimonioRoute
   '/checklist/$id': typeof ChecklistIdRoute
   '/contract/$id': typeof ContractIdRoute
@@ -198,21 +303,36 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/catalogo': typeof CatalogoRoute
   '/consultor': typeof ConsultorRoute
+  '/decoracao-com-montagem': typeof DecoracaoComMontagemRoute
+  '/decoracoes': typeof DecoracoesRoute
+  '/festa-na-mesa': typeof FestaNaMesaRoute
   '/heaven': typeof HeavenRoute
   '/login': typeof LoginRoute
+  '/loja-personalizados': typeof LojaPersonalizadosRoute
   '/obrigado': typeof ObrigadoRoute
   '/orcamento': typeof OrcamentoRoute
   '/orcamento-obrigado': typeof OrcamentoObrigadoRoute
+  '/parcerias': typeof ParceriasRoute
+  '/peg-e-monte': typeof PegEMonteRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/reserva': typeof ReservaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tema-personalizado': typeof TemaPersonalizadoRoute
   '/admin/$id': typeof AdminIdRoute
+  '/admin/agenda': typeof AdminAgendaRoute
+  '/admin/auditoria': typeof AdminAuditoriaRoute
+  '/admin/clientes': typeof AdminClientesRoute
   '/admin/contratos': typeof AdminContratosRoute
+  '/admin/emails': typeof AdminEmailsRoute
+  '/admin/festas': typeof AdminFestasRoute
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/gestao': typeof AdminGestaoRoute
   '/admin/heaven-leads': typeof AdminHeavenLeadsRoute
   '/admin/itens-exclusivos': typeof AdminItensExclusivosRoute
   '/admin/leads': typeof AdminLeadsRoute
+  '/admin/operacao': typeof AdminOperacaoRoute
   '/admin/patrimonio': typeof AdminPatrimonioRoute
   '/checklist/$id': typeof ChecklistIdRoute
   '/contract/$id': typeof ContractIdRoute
@@ -227,21 +347,36 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
+  '/catalogo': typeof CatalogoRoute
   '/consultor': typeof ConsultorRoute
+  '/decoracao-com-montagem': typeof DecoracaoComMontagemRoute
+  '/decoracoes': typeof DecoracoesRoute
+  '/festa-na-mesa': typeof FestaNaMesaRoute
   '/heaven': typeof HeavenRoute
   '/login': typeof LoginRoute
+  '/loja-personalizados': typeof LojaPersonalizadosRoute
   '/obrigado': typeof ObrigadoRoute
   '/orcamento': typeof OrcamentoRoute
   '/orcamento-obrigado': typeof OrcamentoObrigadoRoute
+  '/parcerias': typeof ParceriasRoute
+  '/peg-e-monte': typeof PegEMonteRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/reserva': typeof ReservaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tema-personalizado': typeof TemaPersonalizadoRoute
   '/admin/$id': typeof AdminIdRoute
+  '/admin/agenda': typeof AdminAgendaRoute
+  '/admin/auditoria': typeof AdminAuditoriaRoute
+  '/admin/clientes': typeof AdminClientesRoute
   '/admin/contratos': typeof AdminContratosRoute
+  '/admin/emails': typeof AdminEmailsRoute
+  '/admin/festas': typeof AdminFestasRoute
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/gestao': typeof AdminGestaoRoute
   '/admin/heaven-leads': typeof AdminHeavenLeadsRoute
   '/admin/itens-exclusivos': typeof AdminItensExclusivosRoute
   '/admin/leads': typeof AdminLeadsRoute
+  '/admin/operacao': typeof AdminOperacaoRoute
   '/admin/patrimonio': typeof AdminPatrimonioRoute
   '/checklist/$id': typeof ChecklistIdRoute
   '/contract/$id': typeof ContractIdRoute
@@ -257,21 +392,36 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/auth'
+    | '/catalogo'
     | '/consultor'
+    | '/decoracao-com-montagem'
+    | '/decoracoes'
+    | '/festa-na-mesa'
     | '/heaven'
     | '/login'
+    | '/loja-personalizados'
     | '/obrigado'
     | '/orcamento'
     | '/orcamento-obrigado'
+    | '/parcerias'
+    | '/peg-e-monte'
+    | '/privacidade'
     | '/reserva'
     | '/sitemap.xml'
+    | '/tema-personalizado'
     | '/admin/$id'
+    | '/admin/agenda'
+    | '/admin/auditoria'
+    | '/admin/clientes'
     | '/admin/contratos'
+    | '/admin/emails'
+    | '/admin/festas'
     | '/admin/financeiro'
     | '/admin/gestao'
     | '/admin/heaven-leads'
     | '/admin/itens-exclusivos'
     | '/admin/leads'
+    | '/admin/operacao'
     | '/admin/patrimonio'
     | '/checklist/$id'
     | '/contract/$id'
@@ -284,21 +434,36 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/catalogo'
     | '/consultor'
+    | '/decoracao-com-montagem'
+    | '/decoracoes'
+    | '/festa-na-mesa'
     | '/heaven'
     | '/login'
+    | '/loja-personalizados'
     | '/obrigado'
     | '/orcamento'
     | '/orcamento-obrigado'
+    | '/parcerias'
+    | '/peg-e-monte'
+    | '/privacidade'
     | '/reserva'
     | '/sitemap.xml'
+    | '/tema-personalizado'
     | '/admin/$id'
+    | '/admin/agenda'
+    | '/admin/auditoria'
+    | '/admin/clientes'
     | '/admin/contratos'
+    | '/admin/emails'
+    | '/admin/festas'
     | '/admin/financeiro'
     | '/admin/gestao'
     | '/admin/heaven-leads'
     | '/admin/itens-exclusivos'
     | '/admin/leads'
+    | '/admin/operacao'
     | '/admin/patrimonio'
     | '/checklist/$id'
     | '/contract/$id'
@@ -312,21 +477,36 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/auth'
+    | '/catalogo'
     | '/consultor'
+    | '/decoracao-com-montagem'
+    | '/decoracoes'
+    | '/festa-na-mesa'
     | '/heaven'
     | '/login'
+    | '/loja-personalizados'
     | '/obrigado'
     | '/orcamento'
     | '/orcamento-obrigado'
+    | '/parcerias'
+    | '/peg-e-monte'
+    | '/privacidade'
     | '/reserva'
     | '/sitemap.xml'
+    | '/tema-personalizado'
     | '/admin/$id'
+    | '/admin/agenda'
+    | '/admin/auditoria'
+    | '/admin/clientes'
     | '/admin/contratos'
+    | '/admin/emails'
+    | '/admin/festas'
     | '/admin/financeiro'
     | '/admin/gestao'
     | '/admin/heaven-leads'
     | '/admin/itens-exclusivos'
     | '/admin/leads'
+    | '/admin/operacao'
     | '/admin/patrimonio'
     | '/checklist/$id'
     | '/contract/$id'
@@ -341,14 +521,23 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRoute
+  CatalogoRoute: typeof CatalogoRoute
   ConsultorRoute: typeof ConsultorRoute
+  DecoracaoComMontagemRoute: typeof DecoracaoComMontagemRoute
+  DecoracoesRoute: typeof DecoracoesRoute
+  FestaNaMesaRoute: typeof FestaNaMesaRoute
   HeavenRoute: typeof HeavenRoute
   LoginRoute: typeof LoginRoute
+  LojaPersonalizadosRoute: typeof LojaPersonalizadosRoute
   ObrigadoRoute: typeof ObrigadoRoute
   OrcamentoRoute: typeof OrcamentoRoute
   OrcamentoObrigadoRoute: typeof OrcamentoObrigadoRoute
+  ParceriasRoute: typeof ParceriasRoute
+  PegEMonteRoute: typeof PegEMonteRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
   ReservaRoute: typeof ReservaRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TemaPersonalizadoRoute: typeof TemaPersonalizadoRoute
   ChecklistIdRoute: typeof ChecklistIdRoute
   ContractIdRoute: typeof ContractIdRoute
 }
@@ -376,11 +565,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catalogo': {
+      id: '/catalogo'
+      path: '/catalogo'
+      fullPath: '/catalogo'
+      preLoaderRoute: typeof CatalogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/consultor': {
       id: '/consultor'
       path: '/consultor'
       fullPath: '/consultor'
       preLoaderRoute: typeof ConsultorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decoracao-com-montagem': {
+      id: '/decoracao-com-montagem'
+      path: '/decoracao-com-montagem'
+      fullPath: '/decoracao-com-montagem'
+      preLoaderRoute: typeof DecoracaoComMontagemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decoracoes': {
+      id: '/decoracoes'
+      path: '/decoracoes'
+      fullPath: '/decoracoes'
+      preLoaderRoute: typeof DecoracoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/festa-na-mesa': {
+      id: '/festa-na-mesa'
+      path: '/festa-na-mesa'
+      fullPath: '/festa-na-mesa'
+      preLoaderRoute: typeof FestaNaMesaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/heaven': {
@@ -395,6 +612,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/loja-personalizados': {
+      id: '/loja-personalizados'
+      path: '/loja-personalizados'
+      fullPath: '/loja-personalizados'
+      preLoaderRoute: typeof LojaPersonalizadosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/obrigado': {
@@ -418,6 +642,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrcamentoObrigadoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/parcerias': {
+      id: '/parcerias'
+      path: '/parcerias'
+      fullPath: '/parcerias'
+      preLoaderRoute: typeof ParceriasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/peg-e-monte': {
+      id: '/peg-e-monte'
+      path: '/peg-e-monte'
+      fullPath: '/peg-e-monte'
+      preLoaderRoute: typeof PegEMonteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reserva': {
       id: '/reserva'
       path: '/reserva'
@@ -430,6 +675,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tema-personalizado': {
+      id: '/tema-personalizado'
+      path: '/tema-personalizado'
+      fullPath: '/tema-personalizado'
+      preLoaderRoute: typeof TemaPersonalizadoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -446,11 +698,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIdRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/agenda': {
+      id: '/admin/agenda'
+      path: '/agenda'
+      fullPath: '/admin/agenda'
+      preLoaderRoute: typeof AdminAgendaRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/auditoria': {
+      id: '/admin/auditoria'
+      path: '/auditoria'
+      fullPath: '/admin/auditoria'
+      preLoaderRoute: typeof AdminAuditoriaRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/clientes': {
+      id: '/admin/clientes'
+      path: '/clientes'
+      fullPath: '/admin/clientes'
+      preLoaderRoute: typeof AdminClientesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/contratos': {
       id: '/admin/contratos'
       path: '/contratos'
       fullPath: '/admin/contratos'
       preLoaderRoute: typeof AdminContratosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/emails': {
+      id: '/admin/emails'
+      path: '/emails'
+      fullPath: '/admin/emails'
+      preLoaderRoute: typeof AdminEmailsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/festas': {
+      id: '/admin/festas'
+      path: '/festas'
+      fullPath: '/admin/festas'
+      preLoaderRoute: typeof AdminFestasRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/financeiro': {
@@ -486,6 +773,13 @@ declare module '@tanstack/react-router' {
       path: '/leads'
       fullPath: '/admin/leads'
       preLoaderRoute: typeof AdminLeadsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/operacao': {
+      id: '/admin/operacao'
+      path: '/operacao'
+      fullPath: '/admin/operacao'
+      preLoaderRoute: typeof AdminOperacaoRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/patrimonio': {
@@ -542,12 +836,18 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminIdRoute: typeof AdminIdRoute
+  AdminAgendaRoute: typeof AdminAgendaRoute
+  AdminAuditoriaRoute: typeof AdminAuditoriaRoute
+  AdminClientesRoute: typeof AdminClientesRoute
   AdminContratosRoute: typeof AdminContratosRoute
+  AdminEmailsRoute: typeof AdminEmailsRoute
+  AdminFestasRoute: typeof AdminFestasRoute
   AdminFinanceiroRoute: typeof AdminFinanceiroRoute
   AdminGestaoRoute: typeof AdminGestaoRoute
   AdminHeavenLeadsRoute: typeof AdminHeavenLeadsRoute
   AdminItensExclusivosRoute: typeof AdminItensExclusivosRoute
   AdminLeadsRoute: typeof AdminLeadsRoute
+  AdminOperacaoRoute: typeof AdminOperacaoRoute
   AdminPatrimonioRoute: typeof AdminPatrimonioRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminProducaoIdRoute: typeof AdminProducaoIdRoute
@@ -558,12 +858,18 @@ interface AdminRouteChildren {
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminIdRoute: AdminIdRoute,
+  AdminAgendaRoute: AdminAgendaRoute,
+  AdminAuditoriaRoute: AdminAuditoriaRoute,
+  AdminClientesRoute: AdminClientesRoute,
   AdminContratosRoute: AdminContratosRoute,
+  AdminEmailsRoute: AdminEmailsRoute,
+  AdminFestasRoute: AdminFestasRoute,
   AdminFinanceiroRoute: AdminFinanceiroRoute,
   AdminGestaoRoute: AdminGestaoRoute,
   AdminHeavenLeadsRoute: AdminHeavenLeadsRoute,
   AdminItensExclusivosRoute: AdminItensExclusivosRoute,
   AdminLeadsRoute: AdminLeadsRoute,
+  AdminOperacaoRoute: AdminOperacaoRoute,
   AdminPatrimonioRoute: AdminPatrimonioRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminProducaoIdRoute: AdminProducaoIdRoute,
@@ -578,14 +884,23 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRoute,
+  CatalogoRoute: CatalogoRoute,
   ConsultorRoute: ConsultorRoute,
+  DecoracaoComMontagemRoute: DecoracaoComMontagemRoute,
+  DecoracoesRoute: DecoracoesRoute,
+  FestaNaMesaRoute: FestaNaMesaRoute,
   HeavenRoute: HeavenRoute,
   LoginRoute: LoginRoute,
+  LojaPersonalizadosRoute: LojaPersonalizadosRoute,
   ObrigadoRoute: ObrigadoRoute,
   OrcamentoRoute: OrcamentoRoute,
   OrcamentoObrigadoRoute: OrcamentoObrigadoRoute,
+  ParceriasRoute: ParceriasRoute,
+  PegEMonteRoute: PegEMonteRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
   ReservaRoute: ReservaRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TemaPersonalizadoRoute: TemaPersonalizadoRoute,
   ChecklistIdRoute: ChecklistIdRoute,
   ContractIdRoute: ContractIdRoute,
 }
