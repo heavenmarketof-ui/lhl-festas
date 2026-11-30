@@ -52,7 +52,12 @@ export function PrivacyConsent() {
 
   if (choice && !editing) {
     return (
-      <button type="button" onClick={() => setEditing(true)} className="fixed bottom-3 left-3 z-[90] rounded-full border border-black/10 bg-white/95 px-3 py-2 text-xs font-semibold text-slate-600 shadow-lg" aria-label="Revisar preferências de privacidade">
+      <button
+        type="button"
+        onClick={() => setEditing(true)}
+        className="privacy-preferences-trigger fixed bottom-3 left-3 z-[90] rounded-full border border-black/10 bg-white/95 px-3 py-2 text-xs font-semibold text-slate-600 shadow-lg"
+        aria-label="Revisar preferências de privacidade"
+      >
         Privacidade
       </button>
     );

@@ -204,6 +204,16 @@ body:has(a[href^="https://wa.me/5511925543380"]):has(a[href="/"]):not(:has(#inic
   border-radius: 999px !important;
 }
 
+/* Em Parcerias, o controle de privacidade fica após o conteúdo em telas estreitas. */
+@media (width < 40rem) {
+  body:has(#pagina-parcerias) .privacy-preferences-trigger {
+    position: static;
+    display: block;
+    min-height: 44px;
+    margin: 1rem auto;
+  }
+}
+
 /* CONSULTOR */
 body:has([role="dialog"][aria-label="Consultor de Festas LHL"]) {
   --primary: #651421;
