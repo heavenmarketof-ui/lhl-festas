@@ -22,8 +22,123 @@ const WA=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá! Quer
 
 export const Route=createFileRoute("/")({component:Home,head:()=>({meta:[{title:"LHL Festas — Criamos cenários para grandes histórias"},{name:"description",content:"Festa na Mesa, Peg & Monte, Festas com Montagem, Festas Personalizadas e personalizados para sua comemoração no ABC."},{property:"og:image",content:P.hero}]})});
 
-const nav=["Início","Nossas Festas","Como Funciona","Sobre Nós","Depoimentos","Contato"];
-function Header(){const[o,setO]=useState(false);const href=(i:number)=>i===0?"#inicio":i===1?"#modalidades":i===2?"#como":"#contato";return <header className="relative z-50 border-b border-[#eadbd5]/70 bg-[#fffaf6] text-[#40272a]"><div className="mx-auto flex h-[74px] max-w-[1500px] items-center justify-between px-[clamp(18px,4vw,64px)] lg:h-[82px]"><Link to="/" aria-label="LHL Festas"><img src={logoImages[0]} alt="LHL Festas" className="h-[52px] w-auto object-contain lg:h-[60px]"/></Link><nav className="hidden items-center gap-[clamp(12px,1.5vw,26px)] text-[13px] lg:flex">{nav.map((n,i)=><a key={n} href={href(i)} className={i===0?"text-[#d55f73] underline decoration-2 underline-offset-[11px]":"transition hover:text-[#d55f73]"}>{n}</a>)}<a href="/decoracoes" className="font-semibold text-[#b95063] transition hover:text-[#d55f73]">Decorações</a><Link to="/catalogo" className="font-semibold text-[#b95063] transition hover:text-[#d55f73]">Catálogo de Capas</Link><Link to="/loja-personalizados" className="font-semibold text-[#b95063] transition hover:text-[#d55f73]">Loja</Link><Link to="/parcerias" className="font-semibold text-[#b95063] transition hover:text-[#d55f73]">Parcerias</Link></nav><a href={WA} target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-full bg-[#d76578] px-6 py-3 text-sm font-semibold text-white lg:flex"><MessageCircle className="h-4 w-4"/>Fale conosco<ArrowRight className="h-4 w-4"/></a><button className="lg:hidden" onClick={()=>setO(!o)} aria-label="Menu" aria-expanded={o}>{o?<X/>:<Menu/>}</button></div>{o&&<div className="absolute inset-x-0 top-full bg-[#fffaf6] p-5 shadow-xl lg:hidden">{nav.map((n,i)=><a key={n} onClick={()=>setO(false)} href={href(i)} className="block py-3 text-sm">{n}</a>)}<a href="/decoracoes" onClick={()=>setO(false)} className="block py-3 text-sm font-semibold text-[#b95063]">Decorações</a><Link to="/catalogo" onClick={()=>setO(false)} className="block py-3 text-sm font-semibold text-[#b95063]">Catálogo de Capas</Link><Link to="/loja-personalizados" onClick={()=>setO(false)} className="block py-3 text-sm font-semibold text-[#b95063]">Loja de Personalizados</Link><Link to="/parcerias" onClick={()=>setO(false)} className="block py-3 text-sm font-semibold text-[#b95063]">Parcerias</Link><a href={WA} target="_blank" rel="noreferrer" onClick={()=>setO(false)} className="mt-2 flex justify-center rounded-full bg-[#d76578] px-5 py-3 text-white">Fale conosco</a></div>}</header>}
+const nav = ["Início", "Nossas Festas", "Como Funciona", "Sobre Nós", "Depoimentos", "Contato"];
+function Header() {
+  const [o, setO] = useState(false);
+  const href = (i: number) =>
+    i === 0 ? "#inicio" : i === 1 ? "#modalidades" : i === 2 ? "#como" : "#contato";
+  return (
+    <header className="relative z-50 border-b border-[#eadbd5]/70 bg-[#fffaf6] text-[#40272a]">
+      <div className="mx-auto flex h-[74px] max-w-[1500px] items-center justify-between px-[clamp(18px,4vw,64px)] lg:h-[82px]">
+        <Link to="/" aria-label="LHL Festas">
+          <img
+            src={logoImages[0]}
+            alt="LHL Festas"
+            className="h-[52px] w-auto object-contain lg:h-[60px]"
+          />
+        </Link>
+        <nav className="hidden items-center gap-[clamp(12px,1.5vw,26px)] text-[13px] lg:flex">
+          {nav.map((n, i) => (
+            <a
+              key={n}
+              href={href(i)}
+              className={
+                i === 0
+                  ? "text-[#d55f73] underline decoration-2 underline-offset-[11px]"
+                  : "transition hover:text-[#d55f73]"
+              }
+            >
+              {n}
+            </a>
+          ))}
+          <a
+            href="/decoracoes"
+            className="font-semibold text-[#b95063] transition hover:text-[#d55f73]"
+          >
+            Decorações
+          </a>
+          <Link
+            to="/catalogo"
+            className="font-semibold text-[#b95063] transition hover:text-[#d55f73]"
+          >
+            Catálogo de Capas
+          </Link>
+          <Link
+            to="/loja-personalizados"
+            className="font-semibold text-[#b95063] transition hover:text-[#d55f73]"
+          >
+            Loja
+          </Link>
+          <Link
+            to="/parcerias"
+            className="font-semibold text-[#b95063] transition hover:text-[#d55f73]"
+          >
+            Parcerias
+          </Link>
+        </nav>
+        <a
+          href={WA}
+          target="_blank"
+          rel="noreferrer"
+          className="hidden items-center gap-2 rounded-full bg-[#d76578] px-6 py-3 text-sm font-semibold text-white lg:flex"
+        >
+          <MessageCircle className="h-4 w-4" />
+          Fale conosco
+          <ArrowRight className="h-4 w-4" />
+        </a>
+        <button className="lg:hidden" onClick={() => setO(!o)} aria-label="Menu" aria-expanded={o}>
+          {o ? <X /> : <Menu />}
+        </button>
+      </div>
+      {o && (
+        <div className="absolute inset-x-0 top-full bg-[#fffaf6] p-5 shadow-xl lg:hidden">
+          {nav.map((n, i) => (
+            <a key={n} onClick={() => setO(false)} href={href(i)} className="block py-3 text-sm">
+              {n}
+            </a>
+          ))}
+          <a
+            href="/decoracoes"
+            onClick={() => setO(false)}
+            className="block py-3 text-sm font-semibold text-[#b95063]"
+          >
+            Decorações
+          </a>
+          <Link
+            to="/catalogo"
+            onClick={() => setO(false)}
+            className="block py-3 text-sm font-semibold text-[#b95063]"
+          >
+            Catálogo de Capas
+          </Link>
+          <Link
+            to="/loja-personalizados"
+            onClick={() => setO(false)}
+            className="block py-3 text-sm font-semibold text-[#b95063]"
+          >
+            Loja de Personalizados
+          </Link>
+          <Link
+            to="/parcerias"
+            onClick={() => setO(false)}
+            className="block py-3 text-sm font-semibold text-[#b95063]"
+          >
+            Parcerias
+          </Link>
+          <a
+            href={WA}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setO(false)}
+            className="mt-2 flex justify-center rounded-full bg-[#d76578] px-5 py-3 text-white"
+          >
+            Fale conosco
+          </a>
+        </div>
+      )}
+    </header>
+  );
+}
 
 function Hero(){const benefits=[[Heart,"Decorações incríveis"],[CalendarDays,"Todos os temas"],[Truck,"Retire, monte ou deixe com a gente"],[Star,"Mais de 300 festas realizadas"]] as const;return <section id="inicio" className="bg-[#f8ebe6]"><div className="relative mx-auto min-h-[620px] max-w-[1600px] overflow-hidden bg-[#fff9f5] lg:min-h-[650px]"><img src={P.hero} alt="Decoração Moranguinho LHL Festas" fetchPriority="high" className="absolute right-0 top-0 hidden h-full w-auto max-w-none object-contain object-right lg:block"/><div className="pointer-events-none absolute inset-0 z-[1] hidden bg-[linear-gradient(90deg,#fff9f5_0%,#fff9f5_38%,rgba(255,249,245,1)_42%,rgba(255,249,245,.96)_45%,rgba(255,249,245,.82)_48%,rgba(255,249,245,.62)_51%,rgba(255,249,245,.38)_54%,rgba(255,249,245,.18)_57%,rgba(255,249,245,.06)_60%,transparent_64%)] lg:block"/><div className="relative z-10 hidden min-h-[650px] w-[48%] max-w-[660px] flex-col justify-center px-[clamp(38px,5vw,82px)] lg:flex"><p className="mb-4 text-[12px] font-semibold uppercase tracking-[.28em] text-[#ce6475]">Mais que decorações</p><h1 className="max-w-[9.5ch] font-serif text-[clamp(4rem,5vw,5.8rem)] leading-[.88] tracking-[-.045em] text-[#171313]">Criamos cenários para <span className="text-[#cf6675]">grandes histórias.</span></h1><p className="mt-5 max-w-[390px] text-[14px] leading-relaxed text-[#4e4143]">Festa na Mesa, Peg &amp; Monte, Festas com Montagem e Personalizadas para todos os momentos da sua vida.</p><div className="mt-6 flex flex-wrap gap-3"><Link to="/orcamento" className="inline-flex w-fit items-center gap-3 rounded-full bg-[#d76578] px-7 py-3.5 text-sm font-semibold text-white">Solicite seu orçamento<ArrowRight className="h-4 w-4"/></Link><a href={WA} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-3 rounded-full border border-[#d76578] bg-white/80 px-7 py-3.5 text-sm font-semibold text-[#b95063]"><MessageCircle className="h-4 w-4"/>Fale conosco</a></div><div className="mt-8 grid grid-cols-4 gap-4">{benefits.map(([I,t])=>{const Icon=I;return <div key={t} className="flex min-h-[78px] flex-col items-center justify-start text-center text-[#4f3e41]"><Icon className="mb-2 h-7 w-7 text-[#c95e70]"/><span className="max-w-[125px] text-[11px] leading-[1.25]">{t}</span></div>})}</div></div><div className="lg:hidden"><div className="px-6 pb-7 pt-10 text-center sm:px-10"><p className="mb-3 text-[11px] font-semibold uppercase tracking-[.26em] text-[#ce6475]">Mais que decorações</p><h1 className="mx-auto max-w-[10ch] font-serif text-[clamp(3rem,12vw,4.4rem)] leading-[.88] tracking-[-.04em] text-[#171313]">Criamos cenários para <span className="text-[#cf6675]">grandes histórias.</span></h1><p className="mx-auto mt-4 max-w-[390px] text-[13px] leading-relaxed text-[#4e4143]">Festa na Mesa, Peg &amp; Monte, Festas com Montagem e Personalizadas para todos os momentos da sua vida.</p><div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row"><Link to="/orcamento" className="inline-flex items-center gap-3 rounded-full bg-[#d76578] px-6 py-3 text-sm font-semibold text-white">Solicite seu orçamento<ArrowRight className="h-4 w-4"/></Link><a href={WA} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 rounded-full border border-[#d76578] bg-white px-6 py-3 text-sm font-semibold text-[#b95063]"><MessageCircle className="h-4 w-4"/>Fale conosco</a></div></div><div className="relative mx-auto aspect-[4/3] w-full max-w-[900px] overflow-hidden"><img src={P.hero} alt="Decoração Moranguinho LHL Festas" className="h-full w-full object-contain object-center"/></div><div className="grid grid-cols-2 gap-3 bg-[#fff9f5] px-5 py-5 sm:grid-cols-4">{benefits.map(([I,t])=>{const Icon=I;return <div key={t} className="flex min-h-[68px] flex-col items-center justify-center text-center"><Icon className="mb-2 h-6 w-6 text-[#c95e70]"/><span className="max-w-[130px] text-[11px] leading-tight">{t}</span></div>})}</div></div></div></section>}
 
