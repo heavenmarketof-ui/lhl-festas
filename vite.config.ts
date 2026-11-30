@@ -19,11 +19,21 @@ function manualChunks(id: string) {
   return undefined;
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   // Aliases soberanos explícitos: Vite, Vitest e SSR devem resolver exatamente
   // as mesmas regras LHL, sem cair acidentalmente nos módulos-base legados.
   resolve: {
     alias: [
+      ...(mode === "test"
+        ? [
+            {
+              find: "cloudflare:workers",
+              replacement: fileURLToPath(
+                new URL("./src/__tests__/cloudflare-workers.stub.ts", import.meta.url),
+              ),
+            },
+          ]
+        : []),
       {
         find: "@/lib/gestao/aggregate",
         replacement: fileURLToPath(new URL("./src/lib/gestao/aggregate-lhl.ts", import.meta.url)),
@@ -68,10 +78,10 @@ export default defineConfig({
     },
   },
   plugins: [
-    cloudflare({ viteEnvironment: { name: "ssr" } }),
+    mode !== "test" && cloudflare({ viteEnvironment: { name: "ssr" } }),
     tsConfigPaths(),
-    tanstackStart(),
+    mode !== "test" && tanstackStart(),
     viteReact(),
     tailwindcss(),
   ],
-});
+}));
