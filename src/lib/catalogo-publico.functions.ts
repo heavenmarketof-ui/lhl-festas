@@ -77,7 +77,7 @@ function localFallbackPayload(): CatalogPayload {
   return { version: 1, updatedAt: "", totalThemes: themes.length, themes };
 }
 
-function addDriveCovers(payload: CatalogPayload): CatalogPayload {
+function addDriveCovers(payload: CatalogPayload, includeLegacy = true): CatalogPayload {
   const themes = new Map(payload.themes.map((theme) => [slugify(theme.name), theme]));
   const updated = new Map<string, CatalogTheme>();
   const modality = "Capas e kits";
@@ -90,7 +90,7 @@ function addDriveCovers(payload: CatalogPayload): CatalogPayload {
       name: original?.name ?? kit.name.toLocaleLowerCase("pt-BR").replace(/^./u, (letter) => letter.toUpperCase()),
       slug: original?.slug ?? slug,
       aliases: [...(original?.aliases ?? [])],
-      modalities: [...(original?.modalities ?? []), modality],
+      modalities: [...(includeLegacy ? (original?.modalities ?? []) : []), modality],
       images: [],
     };
     current.aliases.push(kit.id);
@@ -101,6 +101,10 @@ function addDriveCovers(payload: CatalogPayload): CatalogPayload {
       }
     }
     updated.set(slug, current);
+  }
+
+  if (!includeLegacy) {
+    return { ...payload, totalThemes: updated.size, themes: [...updated.values()] };
   }
 
   for (const [slug, theme] of updated) {
@@ -129,3 +133,7 @@ export const fetchCatalogoPublico = createServerFn({ method: "GET" }).handler(as
     return payload;
   }
 });
+
+export const fetchCatalogoCapas = createServerFn({ method: "GET" }).handler(() =>
+  addDriveCovers(normalizeCatalogPayload(OWN_CATALOG), false),
+);

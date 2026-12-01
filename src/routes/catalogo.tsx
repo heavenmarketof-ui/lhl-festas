@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Images, Instagram, Loader2, Search, Sparkles, X } from "lucide-react";
 import { getCampaignParams, readAndPersistCampaignParams } from "@/lib/campaign-params";
 import {
-  fetchCatalogoPublico,
+  fetchCatalogoCapas,
   type CatalogImage,
   type CatalogPayload,
   type CatalogTheme,
@@ -65,7 +65,7 @@ function CatalogoPage() {
   useEffect(() => {
     readAndPersistCampaignParams();
     let active = true;
-    fetchCatalogoPublico()
+    fetchCatalogoCapas()
       .then((payload) => {
         if (!active) return;
         setData(payload as CatalogPayload);
