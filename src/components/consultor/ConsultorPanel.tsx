@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { X, ArrowLeft, Send, Sparkles, Search, MapPin, Cake, Home, Truck, Wallet, ImageIcon, Check } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { X, ArrowLeft, Send, Sparkles, Search, MapPin, Cake, Home, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import consultoraAsset from "@/assets/lhl/consultor/consultora-lhl.png";
@@ -9,11 +9,8 @@ import { INITIAL_STATE, loadState, progressRatio, saveState, clearState } from "
 import { pushConsultorEvent } from "@/lib/consultor/analytics";
 import { loadCatalogArts, searchArts, type ThemeSearchResult, type CatalogSource } from "@/lib/consultor/catalog";
 import type { CatalogArt } from "@/lib/consultor/types";
-import { getKitById, getKitsByModalidade, MODALIDADE_LABELS, type OfficialKit } from "@/lib/consultor/kits";
-import { MODALIDADES } from "@/data/kits";
 import { buildWhatsappUrl, submitConsultorLead } from "@/lib/consultor/whatsapp";
-import type { ConsultorState, Modality, StepId, VenueType } from "@/lib/consultor/types";
-import { MODALITY_LABELS } from "@/lib/consultor/types";
+import type { ConsultorState, StepId, VenueType } from "@/lib/consultor/types";
 
 type Props = { onClose: () => void };
 
@@ -197,13 +194,13 @@ function StepRenderer({
       {state.step === "welcome" && <StepWelcome onNext={() => onAnswer("name")} />}
       {state.step === "name" && <StepName value={state.answers.name} onNext={(name) => onAnswer("date", { name })} />}
       {state.step === "date" && <StepDate seed={seed} name={state.answers.name} onNext={(date, skipped) => onAnswer("city", { date, dateSkipped: skipped })} />}
-      {state.step === "city" && <StepCity seed={seed} value={state.answers.city} onNext={(city) => onAnswer("age", { city })} />}
+      {state.step === "city" && <StepCity seed={seed} value={state.answers.city} onNext={(city) => onAnswer("modality", { city })} />}
       {state.step === "age" && <StepAge seed={seed} value={state.answers.age} onNext={(age) => onAnswer("venue", { age })} />}
-      {state.step === "venue" && <StepVenue seed={seed} onNext={(venue) => onAnswer("modality", { venue })} />}
-      {state.step === "modality" && <StepModality seed={seed} onNext={(modality) => onAnswer("theme", { modality })} />}
-      {state.step === "theme" && <StepTheme seed={seed} arts={catalogArts} source={catalogSource} onNext={(patch) => onAnswer("kits", patch)} />}
-      {state.step === "kits" && <StepKits state={state} onNext={(patch) => onAnswer("photo", patch)} />}
-      {state.step === "photo" && <StepPhoto seed={seed} onNext={(hasReferencePhoto) => onAnswer("summary", { hasReferencePhoto })} />}
+      {state.step === "venue" && <StepVenue seed={seed} onNext={(venue) => onAnswer("kits", { venue })} />}
+      {state.step === "modality" && <Options prompt="Qual evento vamos celebrar?" options={["Infantil","Adulto","Corporativo","Outras celebrações"]} onPick={(eventType) => onAnswer(eventType === "Infantil" || eventType === "Adulto" ? "age" : "venue", { eventType, modality: "festa-com-montagem", age: undefined })} />}
+      {state.step === "kits" && <Options prompt="Como deseja criar sua decoração?" options={["Escolher uma decoração LHL","Enviar foto ou link de referência","Criar minha decoração","Receber ajuda de um especialista"]} onPick={(referenceKind) => onAnswer(referenceKind === "Criar minha decoração" ? "theme" : "photo", { referenceKind, plan: undefined, theme: undefined, themeId: undefined, themeImageUrl: undefined, referenceUrl: undefined, referenceCode: undefined })} />}
+      {state.step === "theme" && <Personalize state={state} arts={catalogArts} source={catalogSource} seed={seed} onNext={(patch) => onAnswer("photo", patch)} />}
+      {state.step === "photo" && <Reference state={state} onNext={(patch) => onAnswer("summary", patch)} />}
       {state.step === "summary" && <StepSummary state={state} onRestart={onRestart} onClose={onClose} />}
     </div>
   );
@@ -368,7 +365,7 @@ function StepTheme({ seed, arts, source, onNext }: { seed: number; arts: Catalog
                 </div>
                 <div className="p-2.5">
                   <div className="text-xs font-semibold leading-tight text-foreground">{r.art.name}</div>
-                  {r.art.modality ? <div className="text-[10px] text-muted-foreground">{r.art.modality}</div> : null}
+                  
                   <div className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[10px] font-medium text-primary-foreground">Quero esta arte</div>
                 </div>
               </button>
@@ -426,170 +423,38 @@ function StepVenue({ seed, onNext }: { seed: number; onNext: (venue: VenueType) 
   );
 }
 
-function StepModality({ seed, onNext }: { seed: number; onNext: (m: Modality) => void }) {
-  const opts: { id: Modality; label: string; desc: string }[] = [
-    { id: "festa-na-mesa", label: MODALITY_LABELS["festa-na-mesa"], desc: "Decoração compacta e encantadora para a mesa principal." },
-    { id: "peg-monte", label: MODALITY_LABELS["peg-monte"], desc: "Você retira a decoração completa, monta e devolve." },
-    { id: "nao-sei", label: MODALITY_LABELS["nao-sei"], desc: "Quero ver as duas opções antes de decidir." },
-  ];
-  return (
-    <div className="space-y-3">
-      <Bubble><Truck className="mr-1 inline h-4 w-4" /> Qual modalidade você procura?</Bubble>
-      <div className="space-y-2">
-        {opts.map((o) => (
-          <button key={o.id} type="button" onClick={() => onNext(o.id)} className="w-full rounded-2xl border border-primary/15 bg-white p-3 text-left transition-all hover:border-primary/40 hover:bg-primary/5">
-            <div className="text-sm font-semibold text-foreground">{o.label}</div>
-            <div className="text-xs text-muted-foreground">{o.desc}</div>
-          </button>
-        ))}
-      </div>
-      <p className="text-center text-[11px] text-muted-foreground">{ack(seed)}</p>
-    </div>
-  );
+function Options({prompt, options, onPick}: {prompt:string; options:string[]; onPick:(value:string)=>void}) {
+  return <div className="space-y-3"><Bubble>{prompt}</Bubble>{options.map(o => <Button key={o} variant="outline" className="w-full whitespace-normal h-auto py-3" onClick={()=>onPick(o)}>{o}</Button>)}</div>;
 }
 
-// ---------- Kits (somente texto, sem recomendação automática) ----------
-
-function KitCard({
-  kit, chosen, choices, onChoice, onPick,
-}: {
-  kit: OfficialKit;
-  chosen: boolean;
-  choices: Record<string, string>;
-  onChoice: (escolhaId: string, opcao: string) => void;
-  onPick: () => void;
-}) {
-  const pendentes = (kit.escolhas || []).filter((e) => !choices[e.id]);
-  return (
-    <div className={`rounded-2xl bg-white p-3 shadow-sm ring-1 ${chosen ? "ring-primary/50" : "ring-black/5"}`}>
-      <div className="text-sm font-semibold uppercase tracking-wide text-foreground">{kit.nome}</div>
-      <div className="mt-1 text-xs text-muted-foreground">{kit.descricao}</div>
-      <div className="mt-2 text-[11px] font-medium text-foreground">Itens inclusos:</div>
-      <ul className="mt-1 space-y-0.5 text-[11px] text-muted-foreground">
-        {kit.itens.map((it) => <li key={it}>• {it}</li>)}
-      </ul>
-
-      {(kit.escolhas || []).map((e) => (
-        <div key={e.id} className="mt-3">
-          <div className="text-[11px] font-medium text-foreground">{e.label} — escolha uma opção:</div>
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
-            {e.opcoes.map((op) => (
-              <button
-                key={op}
-                type="button"
-                onClick={() => onChoice(e.id, op)}
-                className={`rounded-full border px-3 py-1 text-[11px] transition-colors ${
-                  choices[e.id] === op
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-primary/20 bg-white text-foreground hover:bg-primary/5"
-                }`}
-              >
-                {op}
-              </button>
-            ))}
-          </div>
-        </div>
-      ))}
-
-      <Button onClick={onPick} disabled={pendentes.length > 0} className="mt-3 w-full rounded-full">
-        {pendentes.length > 0 ? "Escolha as opções acima" : "Quero este kit"}
-      </Button>
-    </div>
-  );
+function Personalize({state, arts, source, seed, onNext}: {state:ConsultorState; arts:CatalogArt[]|null; source:CatalogSource|null; seed:number; onNext:(patch:Partial<ConsultorState["answers"]>)=>void}) {
+  const [plan,setPlan]=useState(state.answers.plan || "");
+  if (!plan) return <Options prompt="Escolha sua modalidade de decoração" options={["Petite","Essence","Signature","Grand Luxury","Preciso de ajuda para escolher"]} onPick={setPlan}/>;
+  return <div className="space-y-3"><p className="text-sm font-semibold">Modalidade: {plan}</p><button className="text-xs underline" onClick={()=>setPlan("")}>Alterar modalidade</button><StepTheme seed={seed} arts={arts} source={source} onNext={patch=>onNext({...patch,plan,themeModality:undefined})}/><Button variant="outline" className="w-full" onClick={()=>onNext({plan,themeIsCustom:true})}>Escolher capas com a equipe</Button></div>;
 }
 
-function StepKits({ state, onNext }: { state: ConsultorState; onNext: (patch: Partial<ConsultorState["answers"]>) => void }) {
-  const [choices, setChoices] = useState<Record<string, string>>(state.answers.kitChoices || {});
-  const modality = state.answers.modality;
-
-  const grupos = useMemo(() => {
-    if (modality === "festa-na-mesa" || modality === "peg-monte") {
-      return [{ id: modality, label: MODALIDADE_LABELS[modality], kits: getKitsByModalidade(modality) }];
-    }
-    return MODALIDADES.map((m) => ({
-      id: m.id,
-      label: m.label,
-      kits: getKitsByModalidade(m.id),
-    }));
-  }, [modality]);
-
-  const pick = (kit: OfficialKit) => {
-    const kitChoices: Record<string, string> = {};
-    for (const e of kit.escolhas || []) {
-      if (choices[e.id]) kitChoices[e.id] = choices[e.id];
-    }
-    pushConsultorEvent("consultor_festas_kit_selected", { kit_id: kit.id, kit_name: kit.nome });
-    onNext({
-      chosenKitId: kit.id,
-      kitUndecided: false,
-      kitChoices,
-      modality: kit.modalidade,
-    });
-  };
-
-  const skip = () => {
-    pushConsultorEvent("consultor_festas_kit_undecided");
-    onNext({ chosenKitId: undefined, kitUndecided: true, kitChoices: {} });
-  };
-
-  return (
-    <div className="space-y-4">
-      <Bubble>
-        Estes são os kits oficiais da LHL Festas. Toque em um para escolher — sem pressa 💕
-      </Bubble>
-
-      {grupos.map((g) => (
-        <div key={g.id} className="space-y-2">
-          <div className="rounded-full bg-primary/10 px-3 py-1 text-center text-[11px] font-semibold uppercase tracking-wide text-primary">
-            {g.label}
-          </div>
-          {g.kits.map((k) => (
-            <KitCard
-              key={k.id}
-              kit={k}
-              chosen={state.answers.chosenKitId === k.id}
-              choices={choices}
-              onChoice={(eid, op) => setChoices((c) => ({ ...c, [eid]: op }))}
-              onPick={() => pick(k)}
-            />
-          ))}
-        </div>
-      ))}
-
-      <button
-        type="button"
-        onClick={skip}
-        className="w-full rounded-2xl border border-dashed border-primary/30 py-3 text-sm text-muted-foreground transition-colors hover:bg-primary/5"
-      >
-        Ainda não sei qual kit escolher
-      </button>
-    </div>
-  );
-}
-
-
-function StepPhoto({ seed, onNext }: { seed: number; onNext: (hasPhoto: boolean) => void }) {
-  return (
-    <div className="space-y-3">
-      <Bubble><ImageIcon className="mr-1 inline h-4 w-4" /> Você possui alguma foto de referência da decoração que deseja?</Bubble>
-      <div className="grid grid-cols-2 gap-2">
-        <button type="button" onClick={() => onNext(true)} className="rounded-2xl border border-primary/15 bg-white p-4 text-sm font-medium text-foreground transition-all hover:border-primary/40 hover:bg-primary/5">
-          Sim, tenho uma foto 📸
-        </button>
-        <button type="button" onClick={() => onNext(false)} className="rounded-2xl border border-primary/15 bg-white p-4 text-sm font-medium text-foreground transition-all hover:border-primary/40 hover:bg-primary/5">
-          Não tenho
-        </button>
-      </div>
-      <p className="text-center text-[11px] text-muted-foreground">{ack(seed)} Se tiver, você poderá enviar direto no WhatsApp.</p>
-    </div>
-  );
+function Reference({state,onNext}: {state:ConsultorState;onNext:(patch:Partial<ConsultorState["answers"]>)=>void}) {
+  const a=state.answers;
+  const [url,setUrl]=useState(a.referenceUrl||"");
+  const [code,setCode]=useState(a.referenceCode||"");
+  const [phone,setPhone]=useState(a.phone||"");
+  const [photo,setPhoto]=useState(!!a.hasReferencePhoto);
+  const [theme,setTheme]=useState(a.theme||"");
+  const validUrl=!url.trim() || /^https?:\\/\\/[^\\s]+$/i.test(url.trim());
+  return <div className="space-y-3"><Bubble>Conte um pouco mais sobre a decoração desejada.</Bubble>
+    {a.referenceKind==="Escolher uma decoração LHL" && <><a href="/decoracoes" target="_blank" rel="noopener noreferrer" className="block rounded-xl border p-3 text-center underline">Abrir catálogo de decorações</a><Input value={code} onChange={e=>setCode(e.target.value)} placeholder="Código ou nome da decoração"/></>}
+    <Input value={theme} onChange={e=>setTheme(e.target.value)} placeholder="Tema ou cores desejadas"/>
+    <Input type="url" value={url} onChange={e=>setUrl(e.target.value)} placeholder="Link da referência (opcional)"/>
+    <label className="flex gap-2 text-sm"><input type="checkbox" checked={photo} onChange={e=>setPhoto(e.target.checked)}/>Tenho foto para anexar no WhatsApp</label>
+    <Input type="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Seu WhatsApp com DDD"/>
+    <Button className="w-full" disabled={!validUrl || phone.replace(/\\D/g,"").length<10} onClick={()=>onNext({referenceUrl:url.trim(),referenceCode:code.trim(),phone:phone.trim(),theme:theme.trim(),hasReferencePhoto:photo})}>Solicitar proposta</Button>
+  </div>;
 }
 
 function StepSummary({ state, onRestart, onClose }: { state: ConsultorState; onRestart: () => void; onClose: () => void }) {
   const [preparing, setPreparing] = useState(true);
   const [waUrl, setWaUrl] = useState<string>("");
   const a = state.answers;
-  const kit = useMemo(() => getKitById(a.chosenKitId), [a.chosenKitId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -630,8 +495,9 @@ function StepSummary({ state, onRestart, onClose }: { state: ConsultorState; onR
     ["🎂 Tema", (a.theme || "-") + (a.themeIsCustom ? " (personalizado)" : "")],
     ["🎈 Idade", a.age || "-"],
     ["🏠 Local", a.venue || "-"],
-    ["🚚 Modalidade", a.modality ? MODALITY_LABELS[a.modality] : "-"],
-    ["🎁 Kit", kit ? kit.nome : "A definir com a equipe"],
+    ["Evento", a.eventType || "-"],
+    ["Modalidade", a.plan || "Decoração com montagem"],
+    ["Referência", a.referenceCode || a.referenceUrl || a.referenceKind || "-"],
     ["📷 Foto de referência", a.hasReferencePhoto ? "Sim" : "Não"],
   ];
 
@@ -652,34 +518,11 @@ function StepSummary({ state, onRestart, onClose }: { state: ConsultorState; onR
           <div className="px-3 py-2">
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Tema escolhido</div>
             <div className="text-sm font-semibold text-foreground">{a.theme}{a.themeIsCustom ? " (personalizado)" : ""}</div>
-            {a.themeModality ? <div className="text-[11px] text-muted-foreground">Arte disponível em: {a.themeModality}</div> : null}
+            
           </div>
         </div>
       ) : null}
 
-      {kit ? (
-        <div className="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-black/5">
-          <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Kit escolhido</div>
-          <div className="text-sm font-semibold text-foreground">{kit.nome}</div>
-          <ul className="mt-1.5 space-y-0.5 text-[11px] text-muted-foreground">
-            {kit.itens.map((it) => <li key={it}>• {it}</li>)}
-          </ul>
-          {(kit.escolhas || []).some((e) => a.kitChoices?.[e.id]) ? (
-            <div className="mt-2 border-t border-primary/10 pt-2">
-              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Escolhas do kit</div>
-              <ul className="mt-1 space-y-0.5 text-[11px] text-foreground">
-                {(kit.escolhas || []).map((e) =>
-                  a.kitChoices?.[e.id] ? <li key={e.id}>• {e.label}: {a.kitChoices[e.id]}</li> : null,
-                )}
-              </ul>
-            </div>
-          ) : null}
-        </div>
-      ) : (
-        <p className="rounded-2xl bg-primary/5 p-3 text-xs text-foreground">
-          Você ainda não escolheu um kit — nossa equipe vai te ajudar a encontrar o ideal 💕
-        </p>
-      )}
 
 
       <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
