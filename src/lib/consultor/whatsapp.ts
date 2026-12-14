@@ -6,7 +6,6 @@
 import { WHATSAPP_NUMBER } from "@/lib/orders-storage";
 import { appendCampaignParams, getCampaignParams } from "@/lib/campaign-params";
 import { MODALITY_LABELS, type ConsultorState } from "./types";
-import { getKitById } from "./kits";
 import { createLeadOnSheet, detectOrigem, type LeadInput } from "@/lib/leads-api";
 
 function detectDevice(): "mobile" | "tablet" | "desktop" {
@@ -34,8 +33,6 @@ function formatDate(iso?: string): string {
 
 export function buildWhatsappMessage(state: ConsultorState): string {
   const a = state.answers;
-  const kit = getKitById(a.chosenKitId);
-  const choices = a.kitChoices || {};
 
   const lines: string[] = [
     "🎉 Novo atendimento pelo Consultor LHL",
@@ -49,29 +46,11 @@ export function buildWhatsappMessage(state: ConsultorState): string {
 
   lines.push("", `Modalidade: ${a.modality ? MODALITY_LABELS[a.modality] : "-"}`);
 
-  if (kit) {
-    lines.push(`Kit: ${kit.nome}`);
-  } else {
-    lines.push("Kit: Ainda não definido", "", "Cliente deseja ajuda para escolher o kit.");
-  }
-
+  lines.push(`Plano: ${a.plan || "A definir"}`, `Evento: ${a.eventType || "-"}`, `Referência: ${a.referenceKind || "-"}`, `Código: ${a.referenceCode || "-"}`, `Link: ${a.referenceUrl || "-"}`);
   lines.push("", `Tema: ${a.theme || "-"}${a.themeIsCustom ? " (personalizado)" : ""}`);
   if (a.themeModality) lines.push(`Modalidade da arte: ${a.themeModality}`);
   if (a.themeId && !a.themeIsCustom) lines.push(`Arte (id): ${a.themeId}`);
   if (a.themeImageUrl) lines.push(`Imagem escolhida: ${a.themeImageUrl}`);
-
-  if (kit?.escolhas?.length) {
-    const picked = kit.escolhas
-      .map((e) => choices[e.id])
-      .filter(Boolean) as string[];
-    if (picked.length) {
-      lines.push("", "Escolhas do kit:", ...picked.map((p) => `• ${p}`));
-    }
-  }
-
-  if (kit) {
-    lines.push("", "Itens do kit:", ...kit.itens.map((i) => `• ${i}`));
-  }
 
   lines.push(
     "",
@@ -90,7 +69,7 @@ export function buildWhatsappUrl(state: ConsultorState): string {
 
 // Registra o lead no mesmo backend usado pelo restante do site.
 // Deduplica por sessão: uma vez enviado, não envia de novo até fechar a aba.
-const SESSION_LEAD_KEY = "lhl_consultor_lead_sent";
+const SESSION_LEAD_KEY = "lhl_consultor_lead_sent_2027";
 
 export async function submitConsultorLead(state: ConsultorState): Promise<{ ok: boolean; id?: string }> {
   const a = state.answers;
@@ -104,13 +83,11 @@ export async function submitConsultorLead(state: ConsultorState): Promise<{ ok: 
   const params = getCampaignParams();
   const pageUrl = typeof window !== "undefined" ? window.location.href : "";
   const userAgent = typeof navigator !== "undefined" ? navigator.userAgent : "";
-  const kit = getKitById(a.chosenKitId);
-  const qualified = Boolean(a.chosenKitId || (a.themeId && !a.themeIsCustom));
-  const choices = a.kitChoices || {};
+  const qualified = Boolean(a.plan || a.referenceCode || a.referenceUrl || (a.themeId && !a.themeIsCustom));
 
   const input: LeadInput = {
     nome: a.name || "",
-    whatsapp: "", // Consultor não coleta telefone — cliente segue no WhatsApp
+    whatsapp: a.phone || "",
     dataFesta: a.dateSkipped ? "" : (a.date || ""),
     tema: a.theme || "",
     submittedAt: new Date().toISOString(),
@@ -126,7 +103,7 @@ export async function submitConsultorLead(state: ConsultorState): Promise<{ ok: 
     gclid: params.gclid,
     fbclid: params.fbclid,
     modalidade: a.modality ? MODALITY_LABELS[a.modality] : "",
-    modelo: kit?.nome || "Ainda não definido",
+    modelo: a.plan || "Ainda não definido",
     imagemReferencia: a.themeImageUrl || undefined,
     origem: detectOrigem({ ...params, pageUrl }),
     tipoSolicitacao: "consultor-festas-lhl",
@@ -135,15 +112,14 @@ export async function submitConsultorLead(state: ConsultorState): Promise<{ ok: 
       a.city ? `Cidade: ${a.city}` : "",
       a.venue ? `Local: ${a.venue}` : "",
       a.age ? `Idade: ${a.age}` : "",
-      kit ? `Kit: ${kit.nome} (valor-base interno: R$ ${kit.preco.toFixed(2)})` : "Cliente deseja ajuda para escolher o kit",
-      kit?.escolhas?.length
-        ? `Escolhas do kit: ${kit.escolhas.map((e) => choices[e.id]).filter(Boolean).join(" | ")}`
-        : "",
+      `Evento: ${a.eventType || "-"}`,
+      `Plano: ${a.plan || "-"}`,
+      `Referência: ${a.referenceKind || "-"} | ${a.referenceCode || ""} | ${a.referenceUrl || ""}`,
       a.hasReferencePhoto ? "Possui foto de referência" : "",
     ].filter(Boolean).join(" | "),
     qualified,
     qualificationReason: qualified
-      ? (a.chosenKitId ? "kit_chosen" : "catalog_theme")
+      ? (a.plan ? "plan_chosen" : "catalog_theme")
       : "",
     leadStage: qualified ? "QUALIFIED" : "NEW",
   };
