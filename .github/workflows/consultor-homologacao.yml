@@ -1,0 +1,28 @@
+name: Homologar Consultor LHL
+on:
+  push:
+    branches: [consultor-2027]
+    paths: ['.github/workflows/consultor-homologacao.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Configurar Worker isolado
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; const p="wrangler.jsonc"; const c=JSON.parse(fs.readFileSync(p,"utf8")); c.name="lhl-festas-homologacao"; c.workers_dev=true; c.services=[]; c.routes=[]; c.keep_vars=false; fs.writeFileSync(p,JSON.stringify(c,null,2));'
+      - run: npm run build
+      - name: Publicar somente homologação visual
+        run: npx wrangler deploy --name lhl-festas-homologacao
