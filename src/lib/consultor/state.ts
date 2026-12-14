@@ -4,7 +4,7 @@
 
 import type { ConsultorState, StepId } from "./types";
 
-const KEY = "lhl_consultor_state";
+const KEY = "lhl_consultor_state_2027";
 
 export const INITIAL_STATE: ConsultorState = {
   step: "welcome",
@@ -49,11 +49,11 @@ export const STEP_ORDER: StepId[] = [
   "name",
   "date",
   "city",
+  "modality",
   "age",
   "venue",
-  "modality",
-  "theme",
   "kits",
+  "theme",
   "photo",
   "summary",
 ];
