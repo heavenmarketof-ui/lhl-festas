@@ -18,6 +18,7 @@ const PUBLIC_WINDOW_MS = 10 * 60 * 1000;
 const PUBLIC_LIMITS: Record<string, number> = {
   create: 6,
   leadsCreate: 12,
+  consultorLeadComFotos: 3,
   leadsMarkWaOpened: 40,
 };
 
@@ -134,6 +135,29 @@ export const gasPublicPost = createServerFn({ method: "POST" })
     const { callGas, leadsAdminToken } = await import("./sheets-endpoint.server");
     const body = withLeadsToken(cleanBody, leadsAdminToken());
     return { text: await callGas({ method: "POST", body }) };
+  });
+
+// Dedicated upload route: never relax the limits of other public actions.
+export const gasConsultorPhotos = createServerFn({ method: "POST" })
+  .validator((input: { body: Record<string, unknown>; photos: Array<{ mimeType: string; base64: string }> }) => input)
+  .handler(async ({ data }) => {
+    enforcePublicRateLimit("consultorLeadComFotos");
+    if (!Array.isArray(data.photos) || data.photos.length < 1 || data.photos.length > 3) {
+      throw new Error("Envie de uma a três imagens.");
+    }
+    const photos = data.photos.map((photo) => {
+      if (!photo || !["image/jpeg", "image/png"].includes(photo.mimeType) ||
+          typeof photo.base64 !== "string" || photo.base64.length > 2796204 ||
+          !/^[A-Za-z0-9+/]+={0,2}$/.test(photo.base64)) {
+        throw new Error("Imagem inválida ou maior que 2 MB.");
+      }
+      return { mimeType: photo.mimeType, base64: photo.base64 };
+    });
+    const clean = cleanPublicBody(data.body || {});
+    const allowed = ["nome", "whatsapp", "dataFesta", "tema", "origem", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid", "modalidade", "modelo", "imagemReferencia", "tipoSolicitacao", "themeId", "descricao", "pageUrl", "device", "browser"];
+    const body = Object.fromEntries(allowed.filter((key) => key in clean).map((key) => [key, typeof clean[key] === "string" && /^[=+@-]/.test(String(clean[key])) ? "'" + clean[key] : clean[key]]));
+    const { callGas } = await import("./sheets-endpoint.server");
+    return { text: await callGas({ method: "POST", timeoutMs: 60000, body: { ...body, action: "consultorLeadComFotos", leadStage: "NEW", referencePhotos: photos } }) };
   });
 
 /* --------------------------- Administrativo --------------------------- */
