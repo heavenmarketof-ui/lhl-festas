@@ -70,6 +70,12 @@ export type ConsultorState = {
   step: StepId;
   history: StepId[];
   answers: {
+    eventType?: string;
+    plan?: string;
+    referenceUrl?: string;
+    referenceCode?: string;
+    referenceKind?: string;
+    phone?: string;
     name?: string;
     date?: string;
     dateSkipped?: boolean;
