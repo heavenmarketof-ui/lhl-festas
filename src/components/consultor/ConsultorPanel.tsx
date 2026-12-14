@@ -442,14 +442,14 @@ function Reference({state,onNext}: {state:ConsultorState;onNext:(patch:Partial<C
   useEffect(()=>{ const receive=(e:MessageEvent)=>{if(e.origin!=="https://lhl-catalogo-decoracoes.heavenmarketof.workers.dev" || e.data?.type!=="lhl-decoration-selected") return; const item=e.data.item; if(!item || typeof item.code!=="string" || typeof item.name!=="string") return; setCode(item.code); setTheme(item.name); if(typeof item.image==="string" && /^https:\/\//.test(item.image)) setDecorationImage(item.image);}; window.addEventListener("message",receive); return ()=>window.removeEventListener("message",receive);},[]);
   const [photo,setPhoto]=useState(!!a.hasReferencePhoto);
   const [theme,setTheme]=useState(a.theme||"");
-  const validUrl=!url.trim() || /^https?:\\/\\/[^\\s]+$/i.test(url.trim());
+  const validUrl = !url.trim() || (["https://", "http://"].some(prefix => url.trim().startsWith(prefix)) && !url.trim().includes(" "));
   return <div className="space-y-3"><Bubble>Conte um pouco mais sobre a decoração desejada.</Bubble>
     {a.referenceKind==="Escolher uma decoração LHL" && <><iframe title="Escolher decoração" src="https://lhl-catalogo-decoracoes.heavenmarketof.workers.dev/?consultor=1" className="w-full h-[55vh] rounded-xl border" /><Input value={code} onChange={e=>setCode(e.target.value)} placeholder="Código ou nome da decoração"/></>}
     <Input value={theme} onChange={e=>setTheme(e.target.value)} placeholder="Tema ou cores desejadas"/>
     <Input type="url" value={url} onChange={e=>setUrl(e.target.value)} placeholder="Link da referência (opcional)"/>
     <label className="flex gap-2 text-sm"><input type="checkbox" checked={photo} onChange={e=>setPhoto(e.target.checked)}/>Tenho foto para anexar no WhatsApp</label>
     <Input type="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Seu WhatsApp com DDD"/>
-    <Button className="w-full" disabled={!validUrl || phone.replace(/\\D/g,"").length<10} onClick={()=>onNext({referenceUrl:url.trim(),referenceCode:code.trim(),themeImageUrl:decorationImage||undefined,phone:phone.trim(),theme:theme.trim(),hasReferencePhoto:photo})}>Solicitar proposta</Button>
+    <Button className="w-full" disabled={!validUrl || phone.replace(/[^0-9]/g,"").length<10} onClick={()=>onNext({referenceUrl:url.trim(),referenceCode:code.trim(),themeImageUrl:decorationImage||undefined,phone:phone.trim(),theme:theme.trim(),hasReferencePhoto:photo})}>Solicitar proposta</Button>
   </div>;
 }
 
