@@ -440,16 +440,44 @@ function Reference({state,onNext}: {state:ConsultorState;onNext:(patch:Partial<C
   const [phone,setPhone]=useState(a.phone||"");
   const [decorationImage,setDecorationImage]=useState(a.themeImageUrl||"");
   useEffect(()=>{ const receive=(e:MessageEvent)=>{if(e.origin!=="https://lhl-catalogo-decoracoes.heavenmarketof.workers.dev" || e.data?.type!=="lhl-decoration-selected") return; const item=e.data.item; if(!item || typeof item.code!=="string" || typeof item.name!=="string") return; setCode(item.code); setTheme(item.name); if(typeof item.image==="string" && /^https:\/\//.test(item.image)) setDecorationImage(item.image);}; window.addEventListener("message",receive); return ()=>window.removeEventListener("message",receive);},[]);
-  const [photo,setPhoto]=useState(!!a.hasReferencePhoto);
+  const [files,setFiles]=useState<File[]>([]);
+  const [uploading,setUploading]=useState(false);
+  const [uploadError,setUploadError]=useState("");
   const [theme,setTheme]=useState(a.theme||"");
   const validUrl = !url.trim() || (["https://", "http://"].some(prefix => url.trim().startsWith(prefix)) && !url.trim().includes(" "));
+  async function proceed() {
+    const patch = {referenceUrl:url.trim(),referenceCode:code.trim(),themeImageUrl:decorationImage||undefined,phone:phone.trim(),theme:theme.trim(),hasReferencePhoto:files.length>0,referenceUrls:undefined,submittedLeadId:undefined};
+    if (!files.length) { onNext(patch); return; }
+    setUploading(true); setUploadError("");
+    try {
+      const photos = await Promise.all(files.map(async (file) => {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        let binary = "";
+        for (let i=0;i<bytes.length;i+=8192) binary += String.fromCharCode(...bytes.subarray(i,i+8192));
+        return {mimeType:file.type,base64:btoa(binary)};
+      }));
+      const res = await submitConsultorLead({...state,answers:{...a,...patch}},photos);
+      if (!res.ok || !res.id || !res.referenceUrls) throw new Error("Não foi possível salvar as fotos. Tente novamente.");
+      onNext({...patch,referenceUrls:res.referenceUrls,submittedLeadId:res.id});
+    } catch { setUploadError("Não foi possível salvar as fotos. Tente novamente ou remova os anexos para continuar."); }
+    finally { setUploading(false); }
+  }
   return <div className="space-y-3"><Bubble>Conte um pouco mais sobre a decoração desejada.</Bubble>
     {a.referenceKind==="Escolher uma decoração LHL" && <><iframe title="Escolher decoração" src="https://lhl-catalogo-decoracoes.heavenmarketof.workers.dev/?consultor=1" className="w-full h-[55vh] rounded-xl border" /><Input value={code} onChange={e=>setCode(e.target.value)} placeholder="Código ou nome da decoração"/></>}
     <Input value={theme} onChange={e=>setTheme(e.target.value)} placeholder="Tema ou cores desejadas"/>
     <Input type="url" value={url} onChange={e=>setUrl(e.target.value)} placeholder="Link da referência (opcional)"/>
-    <label className="flex gap-2 text-sm"><input type="checkbox" checked={photo} onChange={e=>setPhoto(e.target.checked)}/>Tenho foto para anexar no WhatsApp</label>
+    <label className="block text-sm">Fotos de referência (opcional)
+      <input type="file" accept="image/jpeg,image/png" multiple disabled={uploading} className="block w-full text-sm" onChange={e=>{
+        const selected=Array.from(e.target.files||[]);
+        if(selected.length>3 || selected.some(f=>!["image/jpeg","image/png"].includes(f.type)||f.size>2*1024*1024||!f.size)){setUploadError("Escolha até três fotos JPEG ou PNG de até 2 MB cada.");setFiles([]);e.target.value="";return;}
+        setFiles(selected);setUploadError("");
+      }}/>
+    </label>
+    <p className="text-xs text-muted-foreground">As fotos serão armazenadas de forma privada para a equipe preparar sua proposta.</p>
+    {files.map((f,i)=><div key={i} className="flex justify-between text-xs"><span>{f.name}</span><button type="button" disabled={uploading} onClick={()=>setFiles(prev=>prev.filter((_,j)=>i!==j))}>Remover</button></div>)}
+    {uploadError && <p role="alert" className="text-sm text-red-600">{uploadError}</p>}
     <Input type="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Seu WhatsApp com DDD"/>
-    <Button className="w-full" disabled={!validUrl || phone.replace(/[^0-9]/g,"").length<10} onClick={()=>onNext({referenceUrl:url.trim(),referenceCode:code.trim(),themeImageUrl:decorationImage||undefined,phone:phone.trim(),theme:theme.trim(),hasReferencePhoto:photo})}>Solicitar proposta</Button>
+    <Button className="w-full" disabled={uploading || !validUrl || !/^(?:55)?[0-9]{10,11}$/.test(phone.replace(/[^0-9]/g,""))} onClick={proceed}>{uploading ? "Enviando fotos..." : "Solicitar proposta"}</Button>
   </div>;
 }
 
