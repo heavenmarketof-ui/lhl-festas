@@ -73,6 +73,8 @@ export type ConsultorState = {
     eventType?: string;
     plan?: string;
     referenceUrl?: string;
+    referenceUrls?: string[];
+    submittedLeadId?: string;
     referenceCode?: string;
     referenceKind?: string;
     phone?: string;
