@@ -1,11 +1,10 @@
 // Geração da mensagem final e envio ao WhatsApp oficial da LHL,
 // preservando UTMs / gclid / fbclid via campaign-params.ts.
 //
-// Kits, preços e itens vêm SEMPRE da fonte única oficial: src/data/kits.ts.
 
 import { WHATSAPP_NUMBER } from "@/lib/orders-storage";
 import { appendCampaignParams, getCampaignParams } from "@/lib/campaign-params";
-import { MODALITY_LABELS, type ConsultorState } from "./types";
+import { type ConsultorState } from "./types";
 import { createLeadOnSheet, detectOrigem, type LeadInput } from "@/lib/leads-api";
 
 function detectDevice(): "mobile" | "tablet" | "desktop" {
@@ -44,11 +43,11 @@ export function buildWhatsappMessage(state: ConsultorState): string {
   if (a.age) lines.push(`Idade: ${a.age}`);
   if (a.venue) lines.push(`Local: ${a.venue}`);
 
-  lines.push("", `Modalidade: ${a.modality ? MODALITY_LABELS[a.modality] : "-"}`);
+  lines.push("", "Modalidade: Festa com montagem");
 
   lines.push(`Plano: ${a.plan || "A definir"}`, `Evento: ${a.eventType || "-"}`, `Referência: ${a.referenceKind || "-"}`, `Código: ${a.referenceCode || "-"}`, `Link: ${a.referenceUrl || "-"}`);
   lines.push("", `Tema: ${a.theme || "-"}${a.themeIsCustom ? " (personalizado)" : ""}`);
-  if (a.themeModality) lines.push(`Modalidade da arte: ${a.themeModality}`);
+  if (a.phone) lines.push(`WhatsApp: ${a.phone}`);
   if (a.themeId && !a.themeIsCustom) lines.push(`Arte (id): ${a.themeId}`);
   if (a.themeImageUrl) lines.push(`Imagem escolhida: ${a.themeImageUrl}`);
 
@@ -102,7 +101,7 @@ export async function submitConsultorLead(state: ConsultorState): Promise<{ ok: 
     utm_term: params.utm_term,
     gclid: params.gclid,
     fbclid: params.fbclid,
-    modalidade: a.modality ? MODALITY_LABELS[a.modality] : "",
+    modalidade: "Festa com montagem",
     modelo: a.plan || "Ainda não definido",
     imagemReferencia: a.themeImageUrl || undefined,
     origem: detectOrigem({ ...params, pageUrl }),
@@ -121,7 +120,7 @@ export async function submitConsultorLead(state: ConsultorState): Promise<{ ok: 
     qualificationReason: qualified
       ? (a.plan ? "plan_chosen" : "catalog_theme")
       : "",
-    leadStage: qualified ? "QUALIFIED" : "NEW",
+    leadStage: "NEW",
   };
 
   try {
